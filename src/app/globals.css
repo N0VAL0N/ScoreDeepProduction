@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* ЦВЕТА ИЗ ТВОЕГО ДИЗАЙНА */
+  --color-brand-pink: #c0067c;
+  --color-brand-violet: #421cc2;
+  --color-brand-violet-deep: #5919b6;
+  --color-brand-dark: #000000;
+  --color-brand-secondary: #4e4e4e;
+  --color-brand-border: #d9d9d9;
+  --color-brand-lilac: #957bd9;
+
+  /* РАДИУСЫ */
+  --radius-card: 22px;
+  --radius-control: 12px;
+  
+  /* ШРИФТЫ */
+  --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--color-brand-dark);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  user-select: none; /* Блокируем выделение */
+  -webkit-user-select: none;
+}
+
+input, textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+/* ЭФФЕКТ СТЕКЛА ДЛЯ НАВИГАЦИИ (взято из твоего original.css) */
+@utility glass-nav {
+  background:
+    linear-gradient(180deg, rgba(192, 6, 124, 0.14), transparent 40%),
+    linear-gradient(135deg, rgba(66, 28, 194, 0.12), transparent 55%),
+    rgba(255, 255, 255, 0.89);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 
+    0 10px 40px rgba(66, 28, 194, 0.14), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+}
+
+/* ЭФФЕКТ СТЕКЛА ДЛЯ КАРТОЧЕК (взято из твоего original.css) */
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 
+    inset 0 1px 0 #ffffff,
+    0 0 0 1px rgba(149, 123, 217, 0.28),
+    0 10px 40px rgba(66, 28, 194, 0.14);
+}
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Анимация скелетона */
+@keyframes pulse-bg {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.skeleton-pulse {
+  animation: pulse-bg 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  background-color: #e5e7eb;
+}
