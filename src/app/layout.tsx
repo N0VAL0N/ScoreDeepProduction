@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 import { LanguageProvider } from "@/features/language/LanguageProvider";
 
 const inter = Inter({ subsets: ["latin", "cyrillic"] });
@@ -20,7 +19,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LanguageProvider>
           <Header />
           <main className="flex-grow">{children}</main>
-          <Footer />
         </LanguageProvider>
       </body>
     </html>
