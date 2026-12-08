@@ -43,3 +43,24 @@ export function useStoredValue(key: string, fallback: string | null = null): str
     () => fallback,
   );
 }
+
+/**
+ * То же чтение, но с третьим состоянием: `undefined` — значение ещё не прочитано
+ * (SSR и первый клиентский рендер), `null` — ключа нет (гость), строка — значение.
+ *
+ * Нужно для проверок авторизации: с обычным `useStoredValue` гость неотличим от
+ * «ещё не прочитано», из-за чего экран оставался пустым навсегда.
+ */
+export function useStoredValueHydrated(key: string): string | null | undefined {
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      try {
+        return window.localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    },
+    () => undefined,
+  );
+}

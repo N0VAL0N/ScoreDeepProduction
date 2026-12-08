@@ -3,19 +3,20 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { MobileNav } from "@/components/layout/MobileNav";
-import { useStoredValue } from "@/lib/useStoredValue";
+import { useStoredValueHydrated } from "@/lib/useStoredValue";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  // null — значение ещё не прочитано (SSR/первый рендер), "true" — авторизован
-  const auth = useStoredValue("scoredeep_auth");
+  // undefined — значение ещё не прочитано (SSR/первый рендер),
+  // null — гость (ключа нет в localStorage), "true" — авторизован
+  const auth = useStoredValueHydrated("scoredeep_auth");
 
   useEffect(() => {
     if (auth !== "true") router.push("/login");
   }, [auth, router]);
 
-  if (auth === null) return <div className="min-h-screen bg-[#fdfbfe]"></div>;
-  if (auth !== "true") return null;
+  // Пока статус неизвестен или пользователь не авторизован — контент не показываем
+  if (auth !== "true") return <div className="min-h-screen bg-[#fdfbfe]"></div>;
 
   return (
     <div className="min-h-screen bg-[#f8f9fc] pb-20">

@@ -20,19 +20,21 @@ import { AiAnalysisMobile } from "@/components/sections/mobile/AiAnalysisMobile"
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Reveal } from "@/components/ui/Reveal";
-import { useStoredValue } from "@/lib/useStoredValue";
+import { useStoredValueHydrated } from "@/lib/useStoredValue";
 
 export default function Home() {
   const router = useRouter();
-  // null — ещё не прочитано (SSR/первый рендер), "true" — уже авторизован
-  const auth = useStoredValue("scoredeep_auth");
+  // undefined — значение ещё не прочитано (SSR/первый рендер),
+  // null — гость (ключа нет в localStorage), "true" — уже авторизован
+  const auth = useStoredValueHydrated("scoredeep_auth");
 
   useEffect(() => {
     if (auth === "true") router.push("/home");
   }, [auth, router]);
 
-  // Пока проверяем, показываем пустой экран (чтобы не было мигания)
-  if (auth === null) {
+  // Гость (null) и SSR (undefined) видят лендинг. Пустой экран — только для
+  // авторизованного пользователя, пока идёт редирект на /home.
+  if (auth === "true") {
     return <div className="min-h-screen bg-[#fdfbfe]"></div>;
   }
 
